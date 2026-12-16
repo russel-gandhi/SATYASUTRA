@@ -440,6 +440,10 @@ class VerifySettings(_Strict):
     judge_max_reviews: int = Field(gt=0)         # reviews per claim sent to the same-claim judge, in one call
 
 
+class CorsSettings(_Strict):
+    allow_origins: list[str]                 # other sites whose pages may read GET responses (the portfolio's Satya Desk booth); no cookies, no writes
+
+
 class RuntimeFile(_Strict):
     ledger_db_path: str
     cache_db_path: str
@@ -468,6 +472,7 @@ class RuntimeFile(_Strict):
     news: NewsSettings
     telegram: TelegramSettings
     explain: ExplainSettings
+    cors: CorsSettings
 
 
 class Config(_Strict):

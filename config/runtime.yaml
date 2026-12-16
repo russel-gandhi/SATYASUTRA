@@ -203,6 +203,10 @@ telegram:
     draft_usage: "Send /draft complaint, /draft followup or /draft escalation, then your details as key=value pairs separated by semicolons, for example: /draft complaint name=Asha; platform=Instagram; links=https://example.org/x. Keys: name, authority, platform, account, links, dates, ack_no, reported_on, demand. Do not send any picture."
     raksha_busy: "I could not answer that right now. Nothing was guessed. Please try again shortly."
 
+cors:
+  # Pages on these sites may call GET routes such as /agent/stream from the browser. GET only, no credentials.
+  allow_origins: ["http://localhost:5173", "https://russel-gandhi.github.io"]
+
 explain:
   max_players: 8
   words_shown: 12

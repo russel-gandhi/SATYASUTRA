@@ -17,6 +17,7 @@ from typing import Any, Callable
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi import Path as Path_
 from fastapi.concurrency import run_in_threadpool
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
@@ -232,6 +233,8 @@ def create_app(
                 PRIVATE.reset(token)
 
     app.add_middleware(PrivateMode)
+    if cfg.runtime.cors.allow_origins:       # outermost, so a refused preflight never reaches the app
+        app.add_middleware(CORSMiddleware, allow_origins=cfg.runtime.cors.allow_origins, allow_methods=["GET"], allow_credentials=False)
     app.state.config = cfg
     app.state.ledger = ledger
     app.state.worker = worker
